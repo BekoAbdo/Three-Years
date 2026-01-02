@@ -1,0 +1,434 @@
+اتنين
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eithar & Abubakr | 3 Years</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&family=Great+Vibes&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* تعديل الألوان حسب طلبك */
+            --bg-color: #000000; /* أسود حالك */
+            --primary: #cf7cb5; /* اللون الزهري الخاص */
+            --gray-dark: #1a1a1a;
+            --gray-light: #808080;
+            --text: #ffffff;
+            --glass: rgba(20, 20, 20, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            font-family: 'Cairo', sans-serif; /* خط عصري أكثر */
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- خلفية متحركة ناعمة (نجوم/غبار) --- */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(var(--gray-light) 1px, transparent 1px),
+                radial-gradient(var(--gray-light) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            opacity: 0.1;
+            z-index: -1;
+            animation: bgMove 60s linear infinite;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0 0, 25px 25px; }
+            100% { background-position: 100px 100px, 125px 125px; }
+        }
+
+        /* --- شاشة الترحيب --- */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .heart-beat {
+            font-size: 5rem;
+            color: var(--primary);
+            animation: pulse 0.8s infinite;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px var(--primary); /* توهج */
+        }
+
+        .enter-btn {
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 5px; /* حواف حادة أكثر للحداثة */
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--primary);
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .enter-btn:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 40px var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* --- المحتوى الرئيسي --- */
+        .main-content {
+            opacity: 0;
+            transition: opacity 2s ease;
+            display: none;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(207, 124, 181, 0.5);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            color: #cccccc;
+        }
+
+        /* --- بطاقات داكنة --- */
+        .dark-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid #333;
+            border-right: 4px solid var(--primary); /* لمسة جمالية */
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease-out;
+            margin: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* --- العداد بتصميم نيون --- */
+        .timer-box {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .time-unit {
+            background: #000;
+            padding: 20px;
+            border-radius: 5px;
+            min-width: 100px;
+            border: 1px solid var(--gray-light);
+            box-shadow: 0 0 15px rgba(207, 124, 181, 0.1);
+        }
+
+        .time-unit span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            font-family: 'Orbitron', sans-serif; /* خط رقمي */
+        }
+
+        .time-unit label {
+            font-size: 0.9rem;
+            color: var(--gray-light);
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* --- الشعر والاقتباسات --- */
+        .poetry {
+            font-family: 'Cairo', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 30px 0;
+            font-weight: 600;
+        }
+
+        /* --- قسم الخاتمة --- */
+        #future {
+            background: linear-gradient(to top, #000000, #1a1a1a);
+        }
+
+        .ring-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: glow 2s infinite ease-in-out;
+        }
+
+        /* --- قلوب عائمة بلونك الخاص --- */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            color: var(--primary);
+            font-size: 20px;
+            z-index: 999;
+            animation: fall linear forwards;
+            text-shadow: 0 0 5px var(--primary);
+        }
+
+        /* --- Animations --- */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 5px var(--primary)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 20px var(--primary)); transform: scale(1.1); }
+        }
+
+        /* Scroll Down Arrow */
+        .scroll-down {
+            color: var(--primary);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5rem; }
+            .timer-box { gap: 10px; }
+            .time-unit { min-width: 70px; padding: 10px; }
+            .time-unit span { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="heart-beat">❤</div>
+        <h2 style="font-family: 'Great Vibes'; color: var(--primary); font-size: 3rem; border: none;">Abubakr & Eithar</h2>
+        <p style="margin-bottom: 30px; color: var(--gray-light);">My Best 3 Years Ever</p>
+        <button class="enter-btn" onclick="startJourney()" style="border-radius: 200px;">أضغطي ايتها الغيبوبة</button>
+    </div>
+
+    <div class="main-content" id="main">
+        
+        <section id="hero">
+            <h1>Happy 3rd Anniversary</h1>
+            <h2 style="border: none; margin-top: -20px;">إيثاري</h2>
+            <div class="dark-card scroll-reveal">
+                <p>
+                    ثلاث سنوات، وأنتِ الاستثناء الوحيد في هذا العالم .<br>
+                    أنتِ لوني المفضل، وقصتي التي لا تنتهي.
+                </p>
+                <p style="color: var(--primary); font-weight: 900; letter-spacing: 2px;">03 . 01 . 2026</p>
+            </div>
+            <div class="scroll-down" onclick="scrollToSection('stats')">⇩</div>
+        </section>
+
+        <section id="stats">
+            <h2 class="scroll-reveal" style="border-color: var(--gray-light);">كل لحظة معك لها نكهة</h2>
+            <p class="scroll-reveal">الوقت يتوقف عندك، ويمضي بسرعة معك.</p>
+            
+            <div class="timer-box scroll-reveal">
+                <div class="time-unit"><span id="days">0</span><label>أيام</label></div>
+                <div class="time-unit"><span id="hours">0</span><label>ساعات</label></div>
+                <div class="time-unit"><span id="minutes">0</span><label>دقائق</label></div>
+                <div class="time-unit"><span id="seconds">0</span><label>ثواني</label></div>
+            </div>
+            
+            <div class="dark-card scroll-reveal" style="margin-top: 40px;">
+                <p>كل ثانية من هذه السنوات الثلاث كانت دليلاً على أن قلبي اختار بشكل صحيح.
+                  (او شيخك قوي)
+                </p>
+            </div>
+        </section>
+
+        <section id="poetry">
+            <div class="dark-card scroll-reveal">
+                <h2 style="border: none;">غيبوبتي</h2>
+                <div class="poetry" style="line-height: 50px;">
+                   إِنِّي رأَيتُ مِنَ العُيُونِ عجائِبًا
+وأَرَاكِ أَعجَبَ مَن رَأَيتُ عُيُونًا
+
+مَا كُنتُ أَحْسَبُ أَنَّ طَرْفًا نَاعِسًا
+قَدْ يُورِثُ العَقْلَ السَّلِيمَ جُنُونًا
+                </div>
+                <p style="font-family: 'Great Vibes'; font-size: 2.5rem; color: var(--primary); margin-top: 20px;">
+                 My Favourite Food Is You.
+                </p>
+            </div>
+        </section>
+
+        <section id="future">
+            <div class="ring-icon">💍</div>
+            <h2 class="scroll-reveal" style="color: #fff; border: none;"> </h2>
+            <div class="dark-card scroll-reveal" style="border-color: var(--primary);">
+                <p style="font-size: 1.4rem;">
+                 يا فتاة عقبال السنة الجاية مع بعض و في بيتنا و بتعملي لي في كيكة و بتتنفخ معاك زي العسل ي كيكة انتي 😘
+                </p>
+                <button class="enter-btn" onclick="celebrate()" style="margin-top: 30px;">دوسي هنا يا زولة</button>
+            </div>
+        </section>
+
+        <footer style="padding: 20px; text-align: center; color: var(--gray-light); font-size: 0.8rem; background: #000;">
+            Made with <span style="color: var(--primary)">❤</span> by Abubakr
+        </footer>
+
+    </div>
+
+    <script>
+        // 1. وظيفة بدء الرحلة
+        function startJourney() {
+            const intro = document.getElementById('intro-screen');
+            const main = document.getElementById('main');
+            
+            // إخفاء المقدمة
+            intro.style.transform = 'translateY(-100%)';
+            
+            // إظهار المحتوى
+            setTimeout(() => {
+                main.style.display = 'block';
+                setTimeout(() => {
+                    main.style.opacity = '1';
+                    createHearts(); // تشغيل القلوب
+                }, 100);
+            }, 500);
+        }
+
+        // 2. وظيفة التمرير السلس
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 3. عداد الوقت (منذ 3 يناير 2023)
+        function updateTimer() {
+            const startDate = new Date("January 3, 2023 00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // 4. تأثير ظهور العناصر عند التمرير (Scroll Reveal)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+
+        document.querySelectorAll('.scroll-reveal').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // 5. صناعة القلوب المتساقطة (باللون الجديد)
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = Math.random() > 0.5 ? '❤' : '✦'; // قلوب ونجوم
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+                heart.style.opacity = Math.random();
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 300);
+        }
+
+        // 6. زر الاحتفال النهائي
+        function celebrate() {
+            alert("إيثار... أحبك للأبد! ❤️ - سنة سعيدة يا روحي");
+            // تكثيف القلوب بشكل جنوني
+            for(let i=0; i<100; i++) {
+                setTimeout(createHearts, i*30);
+            }
+        }
+    </script>
+</body>
+</html>
